@@ -23,6 +23,7 @@ export default function Services() {
 			<Curve backgroundColor={"#f1f1f1"}>
 				<Heroservices />
 				
+				<TelecomLayout />
 				<Process />
 				<Capibilyties />
 				<Clientsservices />
