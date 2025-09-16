@@ -34,7 +34,7 @@ const sections = [
 
 export default function TelecomLayout() {
   return (
-    <section className="w-full padding-x padding-y bg-white rounded-2xl border border-gray-200/70 shadow-sm">
+    <section className="w-full padding-x padding-y bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/* Left: Logo */}
         <div className="lg:w-1/3 w-full">
