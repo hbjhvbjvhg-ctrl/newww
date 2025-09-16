@@ -24,7 +24,6 @@ export default function Services() {
 				<TelecomLayout />
 				<Heroservices />
 				
-				<TelecomLayout />
 				<Process />
 				<Capibilyties />
 				<Clientsservices />
