@@ -1,7 +1,5 @@
 import { motion } from "framer-motion";
 
-import { motion } from "framer-motion";
-
 export default function Hero() {
 	return (
 		<section className="w-full min-h-screen bg-gradient-to-br from-gray-700 via-gray-50 to-gray-200 relative overflow-hidden">
