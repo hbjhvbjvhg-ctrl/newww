@@ -6,6 +6,7 @@ import {
 	Process,
 	Archive,
 	Heroservices,
+	TelecomLayout,
 } from "@/container";
 import { useEffect } from "react";
 import { Curve, Ready } from "@/components";
