@@ -90,7 +90,6 @@ export default function TelecomLayout() {
             ))}
           </ul>
         </nav>
-      </div>
     </section>
   );
 }
