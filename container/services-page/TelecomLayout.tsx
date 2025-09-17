@@ -42,7 +42,7 @@ export default function TelecomLayout() {
     <section className="w-full px-6 py-8 bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
       {/* Right: Menu grid */}
       <nav aria-label="Menu - principal" className="w-full">
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-15">
           {sections.map((sec, index) => (
             <li 
               key={sec.title} 
