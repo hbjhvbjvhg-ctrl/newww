@@ -95,14 +95,7 @@ export default function TelecomLayout() {
         </div>
       </nav>
 
-      {/* Additional services section */}
-      <div className="mt-16 pt-8 border-t border-gray-200">
-        <h2 className="text-3xl font-bold text-gray-800 text-center mb-6">SERVICES</h2>
-        <p className="text-gray-600 text-center max-w-2xl mx-auto">
-          Découvrez notre gamme complète de services télécoms pour professionnels, 
-          allant des solutions mobiles aux infrastructures réseaux sécurisées.
-        </p>
-      </div>
+ 
     </section>
   );
 }
