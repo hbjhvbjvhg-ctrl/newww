@@ -46,7 +46,7 @@ export default function TelecomLayout() {
           {sections.map((sec, index) => (
             <li 
               key={sec.title} 
-              className="relative p-7 bg-gray-50 rounded-lg transition-all duration-300 hover:bg-blue-50 hover:shadow-md"
+              className="relative p-6 bg-gray-50 rounded-lg transition-all duration-300 hover:bg-blue-50 hover:shadow-md"
               onMouseEnter={() => setActiveSection(index)}
               onMouseLeave={() => setActiveSection(null)}
             >
