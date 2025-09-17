@@ -39,57 +39,55 @@ export default function TelecomLayout() {
   const [activeSection, setActiveSection] = useState<number | null>(null);
 
   return (
-    <section className="w-full padding-x padding-y bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
-
-
-        {/* Right: Menu grid */}
-        <nav aria-label="Menu - principal" className="lg:w-2/3 w-full">
-          <ul className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {sections.map((sec, index) => (
-              <li 
-                key={sec.title} 
-                className="relative"
-                onMouseEnter={() => setActiveSection(index)}
-                onMouseLeave={() => setActiveSection(null)}
+    <section className="w-full px-6 py-8 bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
+      {/* Right: Menu grid */}
+      <nav aria-label="Menu - principal" className="w-full">
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {sections.map((sec, index) => (
+            <li 
+              key={sec.title} 
+              className="relative p-6 bg-gray-50 rounded-lg transition-all duration-300 hover:bg-blue-50 hover:shadow-md"
+              onMouseEnter={() => setActiveSection(index)}
+              onMouseLeave={() => setActiveSection(null)}
+            >
+              <h3 className="text-xl font-semibold text-gray-900 mb-6 cursor-pointer hover:text-blue-600 transition-colors border-b-2 border-blue-100 pb-3">
+                {sec.title}
+              </h3>
+              
+              {/* Items container with animation */}
+              <div 
+                className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                  activeSection === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}
               >
-                <h3 className="text-lg font-semibold text-gray-900 mb-4 cursor-pointer hover:text-blue-600 transition-colors">
-                  {sec.title}
-                </h3>
-                
-                {/* Items container with animation */}
-                <div 
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    activeSection === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <ul className="space-y-2 pb-2">
-                    {sec.items.map((item) => (
-                      <li key={item.label}>
-                        {item.external ? (
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener"
-                            className="text-gray-700 hover:text-blue-600 transition-colors block py-1"
-                          >
-                            {item.label}
-                          </a>
-                        ) : (
-                          <a
-                            href={item.href}
-                            className="text-gray-700 hover:text-blue-600 transition-colors block py-1"
-                          >
-                            {item.label}
-                          </a>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </nav>
+                <ul className="space-y-4 pb-2">
+                  {sec.items.map((item) => (
+                    <li key={item.label} className="transition-transform duration-300 hover:translate-x-1">
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <a
+                          href={item.href}
+                          className="text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
+                        >
+                          {item.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }
