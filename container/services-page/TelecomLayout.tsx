@@ -39,34 +39,33 @@ export default function TelecomLayout() {
   const [activeSection, setActiveSection] = useState<number | null>(null);
 
   return (
-    <section className="w-full px-6 py-8 bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
-      {/* Title for the section */}
-      <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold text-gray-800">ICON TELECOM</h2>
-        <p className="text-gray-600 mt-2">Vos solutions de communication professionnelles</p>
-      </div>
+    <section className="w-full padding-x padding-y bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
 
-      {/* Menu grid with horizontal layout */}
+      {/* Right: Menu grid */}
       <nav aria-label="Menu - principal" className="w-full">
-        <div className="flex flex-col md:flex-row justify-between gap-8 md:gap-12 lg:gap-16">
+        <ul className="flex flex-row justify-center gap-20">
           {sections.map((sec, index) => (
-            <div 
-              key={sec.title} 
-              className="flex-1 min-w-[250px] relative group"
+            <li
+              key={sec.title}
+              className={`relative ${
+                index === 0 ? "ml-0" : ""   // Move Solutions Mobiles right
+              } ${
+                index === sections.length - 1 ? "mr-20" : "" // Move Réseaux et sécurité left
+              }`}
               onMouseEnter={() => setActiveSection(index)}
               onMouseLeave={() => setActiveSection(null)}
             >
-              <h3 className="text-xl font-semibold text-gray-900 mb-4 cursor-pointer hover:text-blue-600 transition-colors text-center md:text-left border-b-2 border-blue-100 pb-3">
+              <h3 className="text-lg font-semibold text-gray-900 mb-2 cursor-pointer hover:text-blue-600 transition-colors">
                 {sec.title}
               </h3>
-              
+
               {/* Items container with animation */}
-              <div 
+              <div
                 className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  activeSection === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                  activeSection === index ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                 }`}
               >
-                <ul className="space-y-3 pb-2">
+                <ul className="space-y-2 pb-2">
                   {sec.items.map((item) => (
                     <li key={item.label}>
                       {item.external ? (
@@ -74,48 +73,26 @@ export default function TelecomLayout() {
                           href={item.href}
                           target="_blank"
                           rel="noopener"
-                          className="inline-flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
+                          className="text-gray-700 hover:text-blue-600 transition-colors block py-1"
                         >
-                          {item.image && (
-                            <img
-                              src={item.image}
-                              alt={`${item.label} illustration`}
-                              width={24}
-                              height={24}
-                              loading="lazy"
-                              className="w-6 h-6 rounded object-cover"
-                            />
-                          )}
-                          <span>{item.label}</span>
+                          {item.label}
                         </a>
                       ) : (
                         <a
                           href={item.href}
-                          className="inline-flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
+                          className="text-gray-700 hover:text-blue-600 transition-colors block py-1"
                         >
-                          {item.image && (
-                            <img
-                              src={item.image}
-                              alt={`${item.label} illustration`}
-                              width={24}
-                              height={24}
-                              loading="lazy"
-                              className="w-6 h-6 rounded object-cover"
-                            />
-                          )}
-                          <span>{item.label}</span>
+                          {item.label}
                         </a>
                       )}
                     </li>
                   ))}
                 </ul>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </nav>
-
- 
     </section>
   );
 }
