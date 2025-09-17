@@ -40,24 +40,7 @@ export default function TelecomLayout() {
 
   return (
     <section className="w-full padding-x padding-y bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
-      <div className="flex flex-col lg:flex-row gap-8 items-start">
-        {/* Left: Logo */}
-        <div className="lg:w-1/3 w-full">
-          <a
-            href="https://www.groupesaph.com/"
-            target="_self"
-            aria-label="logo-final-400px"
-            className="inline-block"
-          >
-            <img
-              src="https://www.groupesaph.com/wp-content/uploads/2025/09/SAPHELEC-SFR-2-scaled.png"
-              alt="SAPHELEC, Intégrateur IT & Télécom Logo"
-              title="SAPHELEC, Intégrateur Télécom et IT, partenaire SFR Business"
-              className="max-w-full h-auto"
-              loading="lazy"
-            />
-          </a>
-        </div>
+
 
         {/* Right: Menu grid */}
         <nav aria-label="Menu - principal" className="lg:w-2/3 w-full">
