@@ -5,7 +5,7 @@ const sections = [
   {
     title: "Solutions Mobiles",
     items: [
-      { label: "Téléphonie mobile", href: "https://www.groupesaph.com/telephonie-mobile/" },
+      { label: "Téléphonie mobile", href: "https://www.groupesaph.com/telephonie-mobile/", image: "https://cdn.builder.io/api/v1/image/assets%2F0420d24dcfb8433a827ecc0dd2ad6661%2F9acc0bec6ff74c68be672fc8ca7fc0c6?format=webp&width=800" },
       { label: "Internet mobile", href: "https://www.groupesaph.com/internet-mobile/" },
       { label: "Gestion et sécurité des terminaux mobiles", href: "https://www.groupesaph.com/gestion-et-securite-des-terminaux-mobiles/" },
       { label: "Location de smartphone", href: "https://www.groupesaph.com/location-de-smartphone/" },
@@ -74,16 +74,36 @@ export default function TelecomLayout() {
                           href={item.href}
                           target="_blank"
                           rel="noopener"
-                          className="text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
+                          className="inline-flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
                         >
-                          {item.label}
+                          {item.image && (
+                            <img
+                              src={item.image}
+                              alt={`${item.label} illustration`}
+                              width={24}
+                              height={24}
+                              loading="lazy"
+                              className="w-6 h-6 rounded object-cover"
+                            />
+                          )}
+                          <span>{item.label}</span>
                         </a>
                       ) : (
                         <a
                           href={item.href}
-                          className="text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
+                          className="inline-flex items-center gap-2 text-gray-700 hover:text-blue-600 transition-colors block py-2 pl-3 border-l-2 border-transparent hover:border-blue-400"
                         >
-                          {item.label}
+                          {item.image && (
+                            <img
+                              src={item.image}
+                              alt={`${item.label} illustration`}
+                              width={24}
+                              height={24}
+                              loading="lazy"
+                              className="w-6 h-6 rounded object-cover"
+                            />
+                          )}
+                          <span>{item.label}</span>
                         </a>
                       )}
                     </li>
