@@ -1,3 +1,6 @@
+"use client";
+import { useState } from "react";
+
 const sections = [
   {
     title: "Solutions Mobiles",
@@ -33,6 +36,8 @@ const sections = [
 ];
 
 export default function TelecomLayout() {
+  const [activeSection, setActiveSection] = useState<number | null>(null);
+
   return (
     <section className="w-full padding-x padding-y bg-white rounded-2xl border border-gray-200/70 shadow-sm mt-[8vh]">
       <div className="flex flex-col lg:flex-row gap-8 items-start">
@@ -47,7 +52,7 @@ export default function TelecomLayout() {
             <img
               src="https://www.groupesaph.com/wp-content/uploads/2025/09/SAPHELEC-SFR-2-scaled.png"
               alt="SAPHELEC, Intégrateur IT & Télécom Logo"
-              title="SAPHELEC, Intégrateur IT & Télécom Saphelec, Intégrateur Télécom et IT, partenaire SFR Business"
+              title="SAPHELEC, Intégrateur Télécom et IT, partenaire SFR Business"
               className="max-w-full h-auto"
               loading="lazy"
             />
@@ -57,32 +62,47 @@ export default function TelecomLayout() {
         {/* Right: Menu grid */}
         <nav aria-label="Menu - principal" className="lg:w-2/3 w-full">
           <ul className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {sections.map((sec) => (
-              <li key={sec.title} className="">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">{sec.title}</h3>
-                <ul className="space-y-2">
-                  {sec.items.map((item) => (
-                    <li key={item.label}>
-                      {item.external ? (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener"
-                          className="text-gray-700 hover:text-blue-600 transition-colors"
-                        >
-                          {item.label}
-                        </a>
-                      ) : (
-                        <a
-                          href={item.href}
-                          className="text-gray-700 hover:text-blue-600 transition-colors"
-                        >
-                          {item.label}
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+            {sections.map((sec, index) => (
+              <li 
+                key={sec.title} 
+                className="relative"
+                onMouseEnter={() => setActiveSection(index)}
+                onMouseLeave={() => setActiveSection(null)}
+              >
+                <h3 className="text-lg font-semibold text-gray-900 mb-4 cursor-pointer hover:text-blue-600 transition-colors">
+                  {sec.title}
+                </h3>
+                
+                {/* Items container with animation */}
+                <div 
+                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                    activeSection === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                  }`}
+                >
+                  <ul className="space-y-2 pb-2">
+                    {sec.items.map((item) => (
+                      <li key={item.label}>
+                        {item.external ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener"
+                            className="text-gray-700 hover:text-blue-600 transition-colors block py-1"
+                          >
+                            {item.label}
+                          </a>
+                        ) : (
+                          <a
+                            href={item.href}
+                            className="text-gray-700 hover:text-blue-600 transition-colors block py-1"
+                          >
+                            {item.label}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
